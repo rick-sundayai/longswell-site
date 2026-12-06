@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Swell visual directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Figtree:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* PROTOTYPE, throwaway. Three structurally different homepages for Long Swell Partners,
+   switchable by #night / #chart / #horizon. Each variant is its own single-theme world. */
+:root{--slate:#22323B;--coral:#E8674F;--bar:#0B0F12;--bar-ink:#F4F6F7}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#EDF1F2;color:var(--slate);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;padding-bottom:96px;color-scheme:light}
+main{display:none}
+body.chart main.va,body.horizon main.vb,body.night main.vd{display:block}
+body.horizon,body.night{background:#14222A;color-scheme:dark}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="night">
+
+<!-- ============ A: CHART ============ -->
+<style>
+.va{--paper:#EDF1F2;--ink:#22323B;--line:#B9C6CB;--muted:#5C6F78;--coral:#E8674F;color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif}
+.va .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.va header{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
+.va .mark{font:600 20px "Spectral",Georgia,serif;letter-spacing:.01em}
+.va .mono{font:400 12.5px "IBM Plex Mono",ui-monospace,monospace;color:var(--muted);letter-spacing:.02em}
+.va .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.va .hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.va .hero .wrap{position:relative;padding-top:88px;padding-bottom:96px}
+.va h1{font:500 clamp(40px,6.4vw,76px)/1.04 "Spectral",Georgia,serif;max-width:13ch;letter-spacing:-.01em}
+.va .lede{max-width:52ch;margin-top:24px;font-size:18px;color:#34474F}
+.va .cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.va .btn{background:var(--ink);color:#F3F6F7;border:0;padding:14px 22px;border-radius:2px;font-weight:500}
+.va h2{font:500 34px/1.15 "Spectral",Georgia,serif}
+.va section{padding:72px 0;border-bottom:1px solid var(--line)}
+.va .course{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:40px;border-left:1.5px dashed var(--ink);margin-left:8px}
+.va .wp{position:relative;padding:0 0 40px 36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:start}
+.va .wp:last-child{padding-bottom:0}
+.va .wp::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.va .wp.first::before{background:var(--coral);border-color:var(--coral)}
+.va .wp h3{font:600 21px/1.25 "Spectral",Georgia,serif}
+.va .wp p{color:#34474F;max-width:56ch;margin-top:6px}
+.va .price{font:500 18px "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.va .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px;margin-top:36px}
+.va .three h3{font:600 20px/1.3 "Spectral",Georgia,serif}
+.va .three p{margin-top:8px;color:#34474F}
+.va .work{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px;margin-top:36px}
+.va ul{margin:12px 0 0;padding-left:18px;color:#34474F}
+.va footer{padding:40px 0;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media (max-width:560px){.va .wp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="va">
+  <div class="wrap">
+    <header>
+      <span class="mark">Long Swell Partners</span>
+      <span class="mono">26.46°N 80.07°W · Delray Beach, Florida</span>
+    </header>
+  </div>
+  <div class="hero">
+    <canvas id="contours" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="mono">AI consulting for small and mid-sized businesses</p>
+      <h1>Your AI partners for the long ride.</h1>
+      <p class="lede">We find the AI wins hiding in work you already do. We take soundings first, then chart a course you can follow at your own pace.</p>
+      <div class="cta"><button class="btn" type="button">Start with an assessment</button><span class="mono">$2,500 flat · 2 to 3 weeks</span></div>
+    </div>
+  </div>
+  <section><div class="wrap">
+    <p class="mono">The course</p>
+    <h2>Two ways in. Every price on the page.</h2>
+    <div class="course">
+      <div class="wp first"><div><h3>AI Readiness Assessment</h3><p>We map your main processes and score where AI will pay off. You get your AI Roadmap, a phased plan you own.</p></div><span class="price">$2,500 flat</span></div>
+      <div class="wp"><div><h3>Pilot</h3><p>Already know what you need? One workflow, built and handed over in three weeks, with a Next Steps page showing what else we saw.</p></div><span class="price">$4,500 to $7,500</span></div>
+      <div class="wp"><div><h3>Projects from your roadmap</h3><p>Scoped one at a time. Your assessment fee is credited in full toward any project of $7,500 or more signed within 60 days.</p></div><span class="price">Priced from findings</span></div>
+      <div class="wp"><div><h3>Care Plan, if you want it</h3><p>Monitoring and fixes after handover. Month to month. Cancel any time.</p></div><span class="price">from $250 / month</span></div>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <p class="mono">How we work</p>
+    <h2>You own everything we build, and you decide what comes next.</h2>
+    <div class="three">
+      <div><h3>It runs in your accounts</h3><p>Tools, data and logins are yours from day one. If we part ways, nothing stops working.</p></div>
+      <div><h3>Sometimes the answer is not yet</h3><p>If AI isn't right for your business right now, the assessment will say so plainly.</p></div>
+      <div><h3>No required retainer</h3><p>Some clients come back for the next phase. Others take the tools and go. Both are fine.</p></div>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <p class="mono">Work</p>
+    <h2>Built, and in daily use.</h2>
+    <div class="work">
+      <div><h3 style="font:600 20px 'Spectral',serif">SalesPro and RecruiterPro, for TTI</h3><p style="margin-top:8px;color:#34474F">A sales CRM and a recruiting tool that TTI's team works in every day. TTI's owner, Jaerene, now works alongside us.</p></div>
+      <div><h3 style="font:600 20px 'Spectral',serif">What we could build for you</h3><ul><li>Invoices read and entered without retyping</li><li>Ad creative checked against your rules before it ships</li><li>A map of how work really flows through your team</li></ul></div>
+    </div>
+  </div></section>
+  <div class="wrap"><footer><span class="mark">Long Swell Partners</span><span class="mono">Rick Love, Founder · longswellpartners.com</span></footer></div>
+</main>
+
+<!-- ============ B: HORIZON ============ -->
+<style>
+.vb{--deep:#14222A;--deeper:#0E191F;--foam:#E9EFF1;--mist:#93A6AF;--coral:#F27A62;color:var(--foam);font-family:"Figtree",system-ui,sans-serif}
+.vb .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.vb .top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;gap:16px}
+.vb .mark{font:700 17px "Bricolage Grotesque",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.vb .pill{border:1px solid #3A4E58;background:none;color:var(--foam);padding:10px 18px;border-radius:999px}
+.vb .sky{padding:120px 0 44px}
+.vb h1{font:700 clamp(44px,8.6vw,124px)/.96 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em;max-width:11ch}
+.vb .horizon{height:1px;background:linear-gradient(90deg,var(--coral) 0,var(--coral) 72px,#4A606B 72px)}
+.vb .below{background:var(--deeper)}
+.vb .intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px 64px;padding:44px 0 88px}
+.vb .intro p{font-size:20px;line-height:1.5;color:#C9D5DA;max-width:40ch}
+.vb .small{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.vb .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:#2B3D46;border-top:1px solid #2B3D46;border-bottom:1px solid #2B3D46}
+.vb .way{background:var(--deeper);padding:56px 28px 60px;display:flex;flex-direction:column;gap:16px}
+.vb .way .num{font:700 clamp(52px,7vw,92px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.vb .way h2{font:600 24px "Bricolage Grotesque",sans-serif}
+.vb .way p{color:#B4C3C9;max-width:44ch}
+.vb .credit{padding:28px 0;color:#C9D5DA}
+.vb .credit b{color:var(--coral);font-weight:600}
+.vb .quote{padding:120px 0}
+.vb .quote h2{font:600 clamp(32px,5vw,64px)/1.08 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;max-width:18ch}
+.vb .rows{margin-top:56px;border-top:1px solid #2B3D46}
+.vb .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 40px;padding:22px 0;border-bottom:1px solid #2B3D46}
+.vb .row span{color:#B4C3C9}
+.vb .foot{padding:48px 0;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--mist)}
+@media (max-width:600px){.vb .row{grid-template-columns:minmax(0,1fr)}.vb .sky{padding-top:64px}}
+</style>
+<main class="vb">
+  <div class="wrap">
+    <div class="top"><span class="mark">Long Swell</span><button class="pill" type="button">Book a first call</button></div>
+    <div class="sky"><p class="small" style="margin-bottom:28px">AI consulting for small and mid-sized businesses</p><h1>Your AI partners for the long ride.</h1></div>
+  </div>
+  <div class="horizon"></div>
+  <div class="below">
+    <div class="wrap">
+      <div class="intro">
+        <p>We find the AI wins hiding in work you already do, build the tools, and hand them over.</p>
+        <p>No hype and no lock-in. You see the price before you talk to us.</p>
+      </div>
+    </div>
+    <div class="ways">
+      <div class="way"><span class="small">Start here</span><span class="num">$2,500</span><h2>AI Readiness Assessment</h2><p>Two to three weeks mapping your main processes. Ends with your AI Roadmap, a phased plan that is yours to keep.</p></div>
+      <div class="way"><span class="small">Or, if you know what you need</span><span class="num">$4,500+</span><h2>Pilot</h2><p>One workflow built and handed over in three weeks. $4,500 to $7,500 depending on how many systems it connects.</p></div>
+    </div>
+    <div class="wrap">
+      <p class="credit">Your assessment fee is <b>credited in full</b> toward any project of $7,500 or more signed within 60 days. Optional Care Plan from $250 a month, cancel any time.</p>
+      <div class="quote">
+        <h2>You own everything we build, and you decide what comes next.</h2>
+        <div class="rows">
+          <div class="row"><strong>It runs in your accounts</strong><span>Tools, data and logins are yours from day one.</span></div>
+          <div class="row"><strong>Sometimes the answer is not yet</strong><span>If AI isn't right for your business right now, we'll say so.</span></div>
+          <div class="row"><strong>In daily use at TTI</strong><span>SalesPro and RecruiterPro, a sales CRM and a recruiting tool. TTI's owner, Jaerene, now works alongside us.</span></div>
+          <div class="row"><strong>What we could build for you</strong><span>Invoices entered without retyping. Ad creative checked before it ships. A map of how work really flows.</span></div>
+        </div>
+      </div>
+      <div class="foot"><span>Long Swell Partners · Delray Beach, Florida</span><span>Rick Love, Founder</span></div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ D: NIGHT CHART (A's chart, course and wording on B's dark slate and type) ============ -->
+<style>
+.vd{--deep:#14222A;--foam:#E9EFF1;--soft:#B9C8CE;--mist:#8FA3AC;--line:#2C3F49;--coral:#F27A62;color:var(--foam);font-family:"Figtree",system-ui,sans-serif}
+.vd .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.vd header{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding:24px 0}
+.vd .mark{font:700 17px "Bricolage Grotesque",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.vd .mono{font:400 12.5px "IBM Plex Mono",ui-monospace,monospace;color:var(--mist);letter-spacing:.03em}
+.vd .hero{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vd .hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.vd .hero .wrap{position:relative;padding-top:104px;padding-bottom:112px}
+.vd h1{font:700 clamp(44px,7.6vw,108px)/.98 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em;max-width:11ch;margin-top:24px}
+.vd .lede{max-width:46ch;margin-top:28px;font-size:20px;line-height:1.5;color:#CFDADF}
+.vd .cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.vd .btn{background:var(--coral);color:#1A1210;border:0;padding:15px 24px;border-radius:999px;font-weight:600}
+.vd section{padding:88px 0;border-bottom:1px solid var(--line)}
+.vd h2{font:600 clamp(28px,3.6vw,44px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin-top:10px;max-width:22ch}
+.vd .course{margin:48px 0 0 8px;border-left:1.5px dashed #5B717C}
+.vd .wp{position:relative;padding:0 0 44px 40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:start}
+.vd .wp:last-child{padding-bottom:0}
+.vd .wp::before{content:"";position:absolute;left:-8px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--deep);border:1.5px solid var(--foam)}
+.vd .wp.first::before{background:var(--coral);border-color:var(--coral)}
+.vd .wp h3{font:600 23px/1.25 "Bricolage Grotesque",sans-serif}
+.vd .wp p{color:var(--soft);max-width:56ch;margin-top:6px}
+.vd .price{font:500 19px "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vd .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:44px;margin-top:44px}
+.vd .three h3{font:600 21px/1.3 "Bricolage Grotesque",sans-serif}
+.vd .three p,.vd li{color:var(--soft)}
+.vd .three p{margin-top:8px}
+.vd ul{margin:8px 0 0;padding-left:18px}
+.vd footer{padding:44px 0;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+@media (max-width:560px){.vd .wp{grid-template-columns:minmax(0,1fr)}.vd .hero .wrap{padding-top:64px;padding-bottom:72px}}
+</style>
+<main class="vd">
+  <div class="wrap">
+    <header><span class="mark">Long Swell Partners</span><span class="mono">26.46°N 80.07°W · Delray Beach, Florida</span></header>
+  </div>
+  <div class="hero">
+    <canvas id="contours-night" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="mono">AI consulting for small and mid-sized businesses</p>
+      <h1>Your AI partners for the long ride.</h1>
+      <p class="lede">We find the AI wins hiding in work you already do. We take soundings first, then chart a course you can follow at your own pace.</p>
+      <div class="cta"><button class="btn" type="button">Start with an assessment</button><span class="mono">$2,500 flat · 2 to 3 weeks</span></div>
+    </div>
+  </div>
+  <section><div class="wrap">
+    <p class="mono">The course</p>
+    <h2>Two ways in. Every price on the page.</h2>
+    <div class="course">
+      <div class="wp first"><div><h3>AI Readiness Assessment</h3><p>We map your main processes and score where AI will pay off. You get your AI Roadmap, a phased plan you own.</p></div><span class="price">$2,500 flat</span></div>
+      <div class="wp"><div><h3>Pilot</h3><p>Already know what you need? One workflow, built and handed over in three weeks, with a Next Steps page showing what else we saw.</p></div><span class="price">$4,500 to $7,500</span></div>
+      <div class="wp"><div><h3>Projects from your roadmap</h3><p>Scoped one at a time. Your assessment fee is credited in full toward any project of $7,500 or more signed within 60 days.</p></div><span class="price">Priced from findings</span></div>
+      <div class="wp"><div><h3>Care Plan, if you want it</h3><p>Monitoring and fixes after handover. Month to month. Cancel any time.</p></div><span class="price">from $250 / month</span></div>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <p class="mono">How we work</p>
+    <h2>You own everything we build, and you decide what comes next.</h2>
+    <div class="three">
+      <div><h3>It runs in your accounts</h3><p>Tools, data and logins are yours from day one. If we part ways, nothing stops working.</p></div>
+      <div><h3>Sometimes the answer is not yet</h3><p>If AI isn't right for your business right now, the assessment will say so plainly.</p></div>
+      <div><h3>No required retainer</h3><p>Some clients come back for the next phase. Others take the tools and go. Both are fine.</p></div>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <p class="mono">Work</p>
+    <h2>Built, and in daily use.</h2>
+    <div class="three">
+      <div><h3>SalesPro and RecruiterPro, for TTI</h3><p>A sales CRM and a recruiting tool that TTI's team works in every day. TTI's owner, Jaerene, now works alongside us.</p></div>
+      <div><h3>What we could build for you</h3><ul><li>Invoices read and entered without retyping</li><li>Ad creative checked against your rules before it ships</li><li>A map of how work really flows through your team</li></ul></div>
+    </div>
+  </div></section>
+  <div class="wrap"><footer><span class="mark">Long Swell Partners</span><span class="mono">Rick Love, Founder · longswellpartners.com</span></footer></div>
+</main>
+
+<!-- ============ SWITCHER (not part of any design) ============ -->
+<style>
+.sw{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;background:var(--bar);color:var(--bar-ink);border-radius:999px;padding:6px;box-shadow:0 8px 28px rgba(0,0,0,.35);font:500 14px "IBM Plex Sans",system-ui,sans-serif;max-width:calc(100vw - 32px)}
+.sw button{width:38px;height:38px;border-radius:50%;border:0;background:#222B31;color:var(--bar-ink);font-size:16px}
+.sw button:hover{background:#34414A}
+.sw .lab{padding:0 12px;white-space:nowrap;min-width:150px;text-align:center}
+.sw .tag{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#F2A08F;padding-right:12px}
+@media (max-width:480px){.sw .tag{display:none}}
+</style>
+<div class="sw" role="group" aria-label="Prototype variant switcher">
+  <button type="button" id="prev" aria-label="Previous variant">←</button>
+  <span class="lab" id="lab" aria-live="polite">D · Night chart</span>
+  <button type="button" id="next" aria-label="Next variant">→</button>
+  <span class="tag">Prototype</span>
+</div>
+
+<script>
+(function(){
+  var V=[["night","D · Night chart"],["chart","A · Chart"],["horizon","B · Horizon"]];
+  function idx(){var h=location.hash.slice(1);for(var i=0;i<V.length;i++)if(V[i][0]===h)return i;return 0}
+  function show(){var i=idx();document.body.className=V[i][0];document.getElementById("lab").textContent=V[i][1];draw("contours","34,50,59",1);draw("contours-night","233,239,241",.8)}
+  function go(d){var i=(idx()+d+V.length)%V.length;location.hash=V[i][0];window.scrollTo(0,0)}
+  document.getElementById("prev").onclick=function(){go(-1)};
+  document.getElementById("next").onclick=function(){go(1)};
+  addEventListener("hashchange",show);
+  addEventListener("keydown",function(e){
+    var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+    if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1);
+  });
+  // Variant A: depth contours with soundings, drawn like a nautical chart
+  function draw(id,rgb,m){
+    var c=document.getElementById(id);if(!c)return;
+    var r=c.getBoundingClientRect();if(!r.width)return;
+    var d=Math.min(devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;
+    var g=c.getContext("2d");g.scale(d,d);g.clearRect(0,0,r.width,r.height);
+    var w=r.width,h=r.height,s=7;function rnd(){s=(s*16807)%2147483647;return s/2147483647}
+    for(var k=0;k<9;k++){
+      g.beginPath();g.lineWidth=k%3===0?1.1:.7;g.strokeStyle="rgba("+rgb+","+(k%3===0?.26:.15)*m+")";
+      var p1=rnd()*6,p2=rnd()*6,amp=26+k*5;
+      for(var x=-10;x<=w+10;x+=8){
+        var t=x/w,y=h*(.12+k*.105)+Math.sin(t*4.2+p1)*amp+Math.sin(t*9.5+p2)*amp*.28+t*70;
+        x<0?g.moveTo(x,y):g.lineTo(x,y);
+      }
+      g.stroke();
+    }
+    g.font="11px 'IBM Plex Mono',monospace";g.fillStyle="rgba("+rgb+","+.34*m+")";
+    for(var n=0;n<34;n++){var x2=w*(.42+rnd()*.58),y2=rnd()*h;g.fillText(String(Math.round(3+ (y2/h)*38+rnd()*4)),x2,y2)}
+  }
+  addEventListener("resize",show);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(show);
+  show();
+})();
+</script>
+</body>
+</html>
