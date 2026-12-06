@@ -2,12 +2,17 @@ import { ChartHero, Section, lede, monoLabel, subHeading } from "@/components/se
 import { about, bench, rick } from "@/content/about";
 import { routes } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
+import { isHolding } from "@/lib/site-mode";
 
 export function generateMetadata() {
   return pageMetadata("about", routes.about.path, about.meta);
 }
 
 export default function About() {
+  // In holding mode render nothing: the layout shows the holding page, and the
+  // unlaunched copy must not reach the page source or the .txt data files either.
+  if (isHolding()) return null;
+
   return (
     <>
       <ChartHero label={about.hero.label} heading={about.hero.heading}>

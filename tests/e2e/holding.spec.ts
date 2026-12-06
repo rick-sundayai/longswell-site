@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import type { Page } from "@playwright/test";
 import { builtAddresses, expect, test } from "./support";
 
@@ -47,6 +48,24 @@ test.describe("holding page @holding", () => {
     await expect(page.locator("form, input, textarea, select, button, iframe")).toHaveCount(0);
     const hrefs = await page.locator("a[href]").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     expect(hrefs, "the only link is the email address").toEqual([`mailto:${EMAIL}`]);
+  });
+
+  test("no file the build serves carries the full site's copy, even in page data", async ({ request }) => {
+    // The visible page is not enough: the page source and the .txt data files Next.js
+    // writes for navigation are public too, and must not leak the unlaunched site.
+    const files = readdirSync("out", { recursive: true, encoding: "utf8" })
+      .map((f) => f.replace(/\\/g, "/"))
+      .filter((f) => /\.(html|txt)$/.test(f) && !f.startsWith("_next/"));
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) {
+      await test.step(file, async () => {
+        const body = await (await request.get(`/${file}`)).text();
+        expect(body, "no draft copy").not.toContain("[Draft]");
+        for (const offer of ["Assessment", "Pilot", "Care Plan", "Book a free intro call"]) {
+          expect(body, `no full-site copy: ${offer}`).not.toContain(offer);
+        }
+      });
+    }
   });
 
   test("has a title, description and share image, and may be indexed", async ({ page, request }) => {

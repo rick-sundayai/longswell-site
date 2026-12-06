@@ -3,12 +3,17 @@ import { book } from "@/content/book";
 import { routes, site } from "@/content/site";
 import { bookingEmbedUrl, bookingUrl } from "@/lib/booking";
 import { pageMetadata } from "@/lib/metadata";
+import { isHolding } from "@/lib/site-mode";
 
 export function generateMetadata() {
   return pageMetadata("book", routes.book.path, book.meta);
 }
 
 export default function Book() {
+  // In holding mode render nothing: the layout shows the holding page, and the
+  // unlaunched copy must not reach the page source or the .txt data files either.
+  if (isHolding()) return null;
+
   const url = bookingUrl();
 
   return (

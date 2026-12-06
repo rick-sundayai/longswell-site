@@ -3,6 +3,7 @@ import { ChartHero, Section, lede, monoLabel, sectionHeading } from "@/component
 import { services } from "@/content/services";
 import { routes } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
+import { isHolding } from "@/lib/site-mode";
 
 export function generateMetadata() {
   return pageMetadata("services", routes.services.path, services.meta);
@@ -11,6 +12,10 @@ export function generateMetadata() {
 const fields = ["forWho", "whatHappens", "whatYouGet", "howLong", "notIncluded"] as const;
 
 export default function Services() {
+  // In holding mode render nothing: the layout shows the holding page, and the
+  // unlaunched copy must not reach the page source or the .txt data files either.
+  if (isHolding()) return null;
+
   return (
     <>
       <ChartHero label={services.hero.label} heading={services.hero.heading}>

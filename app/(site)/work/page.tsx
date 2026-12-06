@@ -2,6 +2,7 @@ import { ChartHero, Section, lede, sectionHeading, subHeading } from "@/componen
 import { routes } from "@/content/site";
 import { caseStudy, work } from "@/content/work";
 import { pageMetadata } from "@/lib/metadata";
+import { isHolding } from "@/lib/site-mode";
 
 export function generateMetadata() {
   return pageMetadata("work", routes.work.path, work.meta);
@@ -10,6 +11,10 @@ export function generateMetadata() {
 // Result numbers and the quote are optional: with none in content, their sections
 // are left out entirely rather than shown empty.
 export default function Work() {
+  // In holding mode render nothing: the layout shows the holding page, and the
+  // unlaunched copy must not reach the page source or the .txt data files either.
+  if (isHolding()) return null;
+
   const story = [
     { key: "problem", heading: work.headings.problem, body: caseStudy.problem },
     { key: "built", heading: work.headings.built, body: caseStudy.built },
