@@ -6,12 +6,17 @@ import { home } from "@/content/home";
 import { routes, site } from "@/content/site";
 import { caseStudy } from "@/content/work";
 import { pageMetadata } from "@/lib/metadata";
+import { isHolding } from "@/lib/site-mode";
 
 export function generateMetadata() {
   return pageMetadata("home", routes.home.path, home.meta);
 }
 
 export default function Home() {
+  // In holding mode render nothing: the layout shows the holding page, and the
+  // unlaunched copy must not reach the page source or the .txt data files either.
+  if (isHolding()) return null;
+
   return (
     <>
       <ChartHero label={home.hero.label} heading={site.promise} big>
