@@ -9,22 +9,28 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/guard.mjs",
     "serve": "serve out --listen 4789 --no-clipboard",
     "lint": "eslint .",
     "check-types": "tsc --noEmit",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
     "test:e2e": "playwright test",
-    "share-image": "SITE_MODE=holding next build && node scripts/share-image.mjs",
-    "test:holding": "SITE_MODE=holding next build && SITE_MODE=holding playwright test",
-    "test:live": "SITE_MODE=live next build && SITE_MODE=live playwright test",
-    "check": "pnpm check-types && pnpm lint && pnpm test:holding && pnpm test:live"
+    "test:holding": "SITE_MODE=holding pnpm build && SITE_MODE=holding playwright test",
+    "test:live": "SITE_MODE=live ALLOW_DRAFTS=1 BOOKING_URL=https://calendar.google.com/calendar/appointments/schedules/test-only pnpm build && SITE_MODE=live BOOKING_URL=https://calendar.google.com/calendar/appointments/schedules/test-only playwright test",
+    "test:complete": "SITE_MODE=live ALLOW_DRAFTS=1 CONTENT_FIXTURE=complete pnpm build && SITE_MODE=live CONTENT_FIXTURE=complete playwright test",
+    "lighthouse": "lhci autorun --config=lighthouserc.cjs",
+    "share-images": "node scripts/share-images.mjs",
+    "launch-check": "SITE_MODE=live pnpm build",
+    "check": "pnpm check-types && pnpm lint && pnpm test:unit && pnpm test:holding && pnpm lighthouse && pnpm test:live && pnpm test:complete && pnpm lighthouse"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "next": "^16.4.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.6.6",

@@ -5,5 +5,7 @@ import nextTs from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores([".next/**", "out/**", "next-env.d.ts", "docs/**", "playwright-report/**", "test-results/**"]),
+  // CommonJS config files (Lighthouse CI) load with require().
+  { files: ["**/*.cjs"], rules: { "@typescript-eslint/no-require-imports": "off" } },
+  globalIgnores([".next/**", "out/**", "next-env.d.ts", "docs/**", "playwright-report/**", "test-results/**", ".lighthouseci/**"]),
 ]);

@@ -1,6 +1,5 @@
-import { readdirSync } from "node:fs";
-import { join, relative } from "node:path";
-import { expect, test, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { builtAddresses, expect, test } from "./support";
 
 // Holding mode: the firm is not trading until 1 January 2027, so the public
 // domain may only say it exists and is opening. Checked from outside, in a browser.
@@ -15,13 +14,6 @@ async function expectHoldingPage(page: Page) {
   await expect(page.getByText(SENTENCE)).toBeVisible();
   await expect(page.getByText("Opening January 2027")).toBeVisible();
   await expect(page.getByRole("link", { name: EMAIL })).toHaveAttribute("href", `mailto:${EMAIL}`);
-}
-
-/** Every HTML file the build produced, as the address a visitor would type. */
-function builtAddresses(): string[] {
-  const root = "out";
-  const files = readdirSync(root, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".html"));
-  return files.map((f) => "/" + relative(root, join(root, f)).replace(/(index)?\.html$/, ""));
 }
 
 test.describe("holding page @holding", () => {

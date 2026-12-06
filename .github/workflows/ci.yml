@@ -24,14 +24,30 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check-types
       - run: pnpm lint
+      - name: Build guard unit tests
+        run: pnpm test:unit
       - name: Install the browser
         run: pnpm exec playwright install --with-deps chromium
-      # The suite runs once per site mode, each against its own build.
+      # The suite runs once per site mode, each against its own build. Every build
+      # runs the build guard; Lighthouse needs 90+ for performance, accessibility and SEO.
       - name: Build and test in holding mode
         run: pnpm test:holding
+      - name: Lighthouse, holding mode
+        run: pnpm lighthouse
       - name: Build and test in live mode
         run: pnpm test:live
-      - name: Keep the Playwright report when a test fails
+      # Lighthouse runs on this build: the full site with no booking address, so no
+      # score depends on a calendar page loading from Google.
+      - name: Build and test the Work page with numbers and a quote (test fixtures)
+        run: pnpm test:complete
+      - name: Lighthouse, live mode
+        run: pnpm lighthouse
+      # Not a gate until launch review: shows which pages still carry draft copy.
+      # At launch review, delete `continue-on-error` so drafts block merging.
+      - name: Launch readiness (no draft copy left)
+        continue-on-error: true
+        run: pnpm launch-check
+      - name: Keep the test and Lighthouse reports when a check fails
         if: failure()
         uses: actions/upload-artifact@v7
         with:
@@ -39,4 +55,5 @@ jobs:
           path: |
             playwright-report/
             test-results/
+            .lighthouseci/
           retention-days: 7
