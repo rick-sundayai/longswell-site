@@ -14,7 +14,10 @@
     "lint": "eslint .",
     "check-types": "tsc --noEmit",
     "test:e2e": "playwright test",
-    "check": "pnpm check-types && pnpm lint && pnpm build && pnpm test:e2e"
+    "share-image": "SITE_MODE=holding next build && node scripts/share-image.mjs",
+    "test:holding": "SITE_MODE=holding next build && SITE_MODE=holding playwright test",
+    "test:live": "SITE_MODE=live next build && SITE_MODE=live playwright test",
+    "check": "pnpm check-types && pnpm lint && pnpm test:holding && pnpm test:live"
   },
   "dependencies": {
     "next": "^16.4.3",

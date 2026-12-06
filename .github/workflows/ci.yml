@@ -24,11 +24,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check-types
       - run: pnpm lint
-      - run: pnpm build
       - name: Install the browser
         run: pnpm exec playwright install --with-deps chromium
-      - name: Browser test against the built site
-        run: pnpm test:e2e
+      # The suite runs once per site mode, each against its own build.
+      - name: Build and test in holding mode
+        run: pnpm test:holding
+      - name: Build and test in live mode
+        run: pnpm test:live
       - name: Keep the Playwright report when a test fails
         if: failure()
         uses: actions/upload-artifact@v7
